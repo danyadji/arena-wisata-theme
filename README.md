@@ -54,20 +54,6 @@ Saya mengerjakan tema ini sebagai proyek pretest dan memakai AI sebagai asisten 
 | Pengujian | Skrip Puppeteer untuk menguji filter dan pagination, kedua form, responsif pada lebar 320 sampai 1440px, menu mobile, mode tanpa JavaScript, dan status seluruh tautan internal |
 | Dokumentasi | Draf README.md, AI-LOG.md, dan panduan instalasi termasuk cara menjalankan proyek dari nol di laptop lain |
 
-### 2. Bagian yang diperbaiki setelah pengujian
-
-Selama pengujian tiap tahap di dashboard dan browser, saya menemukan masalah berikut. Penyebabnya saya telusuri satu per satu, perbaikannya diterapkan, lalu saya uji ulang sampai bersih:
-
-1. Pagination arsip kehilangan halaman. Penyebab: parameter `hal_sert` dan `hal_non` dihapus dari URL setelah override diterapkan di `awm_archive_url_with()`. Perbaikan: terapkan override setelah penghapusan. Hasil: tautan halaman 2 menjadi `?hal_sert=2` dan menampilkan 3 kartu terakhir.
-2. Atribut data kosong terbuang. Penyebab: helper `awm_button()` melewatkan atribut bernilai string kosong sehingga `data-awm-submit`, `data-awm-next`, dan `data-awm-back` tidak pernah ter-render. Akibatnya navigasi langkah formulir dan status loading AJAX mati. Perbaikan: pertahankan atribut kosong yang memang disengaja.
-3. Term taksonomi kosong pada data contoh. Penyebab: impor lewat CLI belum memanggil `awm_register_post_types()` sehingga `wp_insert_term()` gagal. Perbaikan: panggil registrasi sebelum operasi taksonomi dan perbaiki 22 post yang sudah terlanjur terimpor.
-4. Header overlay tidak berubah saat scroll. Penyebab: utility `bg-transparent`, `bg-white`, dan `text-ink` saling bertabrakan dengan kelas komponen. Perbaikan: semua gaya status header dipindah ke kelas komponen `.awm-header` dan turunannya.
-5. Overflow horizontal pada detail di mobile. Penyebab: kolom kiri tidak memiliki `min-w-0` sehingga konten tabel memaksa halaman melebar. Perbaikan: tambahkan `min-w-0` pada kolom utama.
-6. Header melebar 8px pada 1024px. Penyebab: jarak menu 40px ditambah tombol Hubungi Kami melebihi lebar kontainer. Perbaikan: jarak menu `gap-5` dan `xl:gap-10` pada `header.php`.
-7. Wordmark membungkus dua baris pada 360px. Penyebab: teks merek dapat menyusut bebas. Perbaikan: `whitespace-nowrap` pada wordmark dan tombol Menu menjadi ikon saja di bawah 390px dengan target sentuh tetap 44px.
-8. Logo transparan tampil berlatar hitam. Penyebab: `imagecrop()` pada GD menghilangkan kanal alfa saat hasil olahan disimpan sebagai PNG. Perbaikan: konversi hasil crop ke truecolor dengan `imagesavealpha` sebelum disimpan, lalu verifikasi alfa sudut file.
-9. Menu utama tertimpa saat ditata lewat CLI. Penyebab: `wp_update_nav_menu_item()` dengan argumen parsial menimpa judul dan URL semua item, termasuk menghilangkan induk submenu Sertifikasi dan Non Sertifikasi. Perbaikan: pulihkan seluruh item dengan argumen lengkap dari data sebelum kerusakan, termasuk parent submenu Pelatihan.
-10. Konten AOS tidak terlihat tanpa JavaScript. Penyebab: CSS AOS menyembunyikan elemen `data-aos` dengan opacity 0 sampai animasi berjalan, dan tanpa JavaScript animasi itu tidak pernah terjadi. Perbaikan: tambah kelas `js` pada `<html>` lewat skrip inline kecil dan CSS yang memaksa semua `[data-aos]` tampil penuh bila kelas tersebut tidak ada.
 
 ### 3. Yang saya kerjakan dan tentukan sendiri
 
