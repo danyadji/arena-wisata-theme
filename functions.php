@@ -137,7 +137,7 @@ function awm_nav_item_title( $title, $item ) {
 add_filter( 'nav_menu_item_title', 'awm_nav_item_title', 10, 2 );
 
 function awm_header_is_overlay() {
-	return is_post_type_archive( 'pelatihan' );
+	return is_post_type_archive( 'pelatihan' ) || is_front_page();
 }
 
 function awm_body_classes( $classes ) {

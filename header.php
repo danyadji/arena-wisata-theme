@@ -23,12 +23,21 @@ $awm_overlay = awm_header_is_overlay();
 
 <header id="site-header" class="awm-header relative sticky top-0 z-40 <?php echo $awm_overlay ? 'awm-header-overlay' : ''; ?>">
 	<div class="awm-container flex h-16 items-center justify-between gap-4 lg:h-20">
-		<a class="awm-wordmark flex items-center gap-3" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-			<span class="awm-wordmark__mark" aria-hidden="true">FC</span>
-			<span class="whitespace-nowrap leading-tight">
-				<span class="block text-[15px] font-bold">Fresh Consultant</span>
-				<span class="block text-[11px] font-medium opacity-70">PT Fresh Galang Mandiri</span>
-			</span>
+		<?php
+		$awm_logo_gelap = awm_logo_url( 'gelap' );
+		$awm_logo_putih = awm_logo_url( 'putih' );
+		?>
+		<a class="awm-wordmark flex items-center gap-3" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php esc_attr_e( 'Fresh Consultant, beranda', 'arena-wisata-theme' ); ?>">
+			<?php if ( $awm_logo_gelap && $awm_logo_putih ) : ?>
+				<img class="awm-logo awm-logo--gelap" src="<?php echo esc_url( $awm_logo_gelap ); ?>" width="708" height="360" alt="" decoding="async">
+				<img class="awm-logo awm-logo--putih" src="<?php echo esc_url( $awm_logo_putih ); ?>" width="708" height="360" alt="" aria-hidden="true" decoding="async">
+			<?php else : ?>
+				<span class="awm-wordmark__mark" aria-hidden="true">FC</span>
+				<span class="whitespace-nowrap leading-tight">
+					<span class="block text-[15px] font-bold">Fresh Consultant</span>
+					<span class="block text-[11px] font-medium opacity-70">PT Fresh Galang Mandiri</span>
+				</span>
+			<?php endif; ?>
 		</a>
 
 		<nav class="hidden lg:block" aria-label="<?php esc_attr_e( 'Menu utama', 'arena-wisata-theme' ); ?>">

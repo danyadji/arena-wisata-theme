@@ -6,6 +6,7 @@ Taruh gambar asli di folder ini. Tema otomatis memakainya bila nama file sesuai,
 
 | Nama file | Dipakai di | Ukuran disarankan |
 | --- | --- | --- |
+| `hero1.jpg` | Hero beranda (sudah terpasang) | File saat ini 4992x3328 sebesar 1,8 MB, pertimbangkan kompres sebelum produksi |
 | `hero-arsip.jpg` | Hero halaman daftar pelatihan | 1600x900 atau lebih besar |
 | `hero-detail.jpg` | Hero halaman detail pelatihan | 1200x900 atau lebih besar |
 | `pekerja-pendaftaran.jpg` | Panel kiri form pendaftaran | Persegi, minimal 580x580 |
@@ -22,11 +23,11 @@ Bila sebuah pelatihan punya Gambar Unggulan di dashboard, gambar itulah yang seb
 
 ## `logo/` logo resmi
 
-File yang sudah ada di folder ini:
-
 | File | Isi | Status |
 | --- | --- | --- |
-| `logo1.png` | Biru polos `#1e4da8`, 302x156 | Hasil crop belum tepat, perlu diganti file logo yang benar |
-| `logo2.png` | Wordmark FRESH Consultant putih di atas latar abu, 2960x1344, 3,8 MB | Belum transparan, belum dipasang di header atau footer |
+| `logo-fresh-putih.png` | Wordmark putih transparan, 708x360 | Dipakai di navbar transparan (beranda dan arsip) |
+| `logo-fresh-gelap.png` | Wordmark navy transparan, 708x360 | Dipakai di navbar berlatar putih, termasuk beranda dan arsip sesudah scroll |
+| `logo2.png` | Wordmark putih berlatar abu, 2960x1344, 3,8 MB | File sumber pembuatan dua versi transparan di atas |
+| `logo1.png` | Biru polos `#1e4da8`, 302x156 | Hasil crop belum tepat, belum dipakai |
 
-Logo belum dipasang di kode sampai tersedia versi bersih atau transparan, supaya tidak tampil sebagai kotak abu di header putih. File yang masih dibutuhkan: logo Fresh Consultant transparan, logo ALPK3 Indonesia, dan dua logo ISO.
+Navbar memakai logo putih saat transparan di atas hero dan logo gelap saat navbar berubah putih setelah scroll. Footer masih memakai wordmark teks FC. File yang masih dibutuhkan: logo ALPK3 Indonesia dan dua logo ISO.

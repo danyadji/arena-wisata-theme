@@ -8,14 +8,18 @@
 
 get_header();
 ?>
-<section class="border-b border-line bg-surface-soft pb-16 pt-12 lg:pb-24 lg:pt-20">
-	<div class="awm-container">
+<?php $awm_hero_beranda = awm_existing_image( 'assets/images/hero/hero1' ); ?>
+<section class="relative isolate -mt-16 min-h-[560px] overflow-hidden lg:-mt-20 lg:min-h-[650px]">
+	<img class="absolute inset-0 -z-20 h-full w-full object-cover" src="<?php echo esc_url( $awm_hero_beranda ? $awm_hero_beranda : awm_placeholder_image( 'hero' ) ); ?>" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+	<div class="awm-hero-media absolute inset-0 -z-10" aria-hidden="true"></div>
+
+	<div class="awm-container relative flex min-h-[560px] items-center pb-16 pt-28 lg:min-h-[650px] lg:pb-20 lg:pt-32">
 		<div class="max-w-[820px]" data-aos="fade-up">
-			<p class="awm-eyebrow text-primary"><?php esc_html_e( 'Fresh Consultant, Yogyakarta', 'arena-wisata-theme' ); ?></p>
-			<h1 class="awm-h1 mt-3">
+			<p class="awm-eyebrow text-white/85"><?php esc_html_e( 'Fresh Consultant, Yogyakarta', 'arena-wisata-theme' ); ?></p>
+			<h1 class="awm-h1 mt-3 text-white">
 				<?php esc_html_e( 'Pelatihan dan sertifikasi K3 untuk perusahaan dan perorangan', 'arena-wisata-theme' ); ?>
 			</h1>
-			<p class="awm-lead mt-5 max-w-[720px]">
+			<p class="awm-lead mt-5 max-w-[720px] text-white/85">
 				<?php esc_html_e( 'PT Fresh Galang Mandiri menyelenggarakan pelatihan K3 dengan metode online dan tatap muka. Pilih program yang sesuai, lalu kirim pendaftaran lewat formulir.', 'arena-wisata-theme' ); ?>
 			</p>
 			<div class="mt-8 flex flex-wrap gap-3">

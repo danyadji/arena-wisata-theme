@@ -268,6 +268,39 @@ function awm_placeholder_image( $variant = 'card' ) {
 }
 
 /**
+ * URL gambar existing dari folder aset berdasarkan nama dasar berkas.
+ *
+ * @param string $base Path relatif tanpa ekstensi, contoh assets/images/hero/hero1.
+ * @return string URL gambar atau string kosong bila berkas tidak ada.
+ */
+function awm_existing_image( $base ) {
+	foreach ( array( 'jpg', 'jpeg', 'png', 'webp', 'svg' ) as $ext ) {
+		$relative = $base . '.' . $ext;
+		if ( file_exists( get_template_directory() . '/' . $relative ) ) {
+			return get_template_directory_uri() . '/' . $relative;
+		}
+	}
+
+	return '';
+}
+
+/**
+ * URL logo Fresh Consultant versi putih atau gelap.
+ *
+ * @param string $variant Variant logo, putih atau gelap.
+ * @return string URL logo atau string kosong bila berkas tidak ada.
+ */
+function awm_logo_url( $variant = 'gelap' ) {
+	$file = 'putih' === $variant ? 'logo-fresh-putih.png' : 'logo-fresh-gelap.png';
+
+	if ( file_exists( get_template_directory() . '/assets/images/logo/' . $file ) ) {
+		return get_template_directory_uri() . '/assets/images/logo/' . $file;
+	}
+
+	return '';
+}
+
+/**
  * Tombol dengan varian dari sistem desain.
  *
  * @param array<string, mixed> $args Argumen tombol.
