@@ -235,7 +235,8 @@ function awm_meta_pair( $post_id = 0 ) {
 }
 
 /**
- * Gambar placeholder yang jelas, dipakai sampai aset asli tersedia.
+ * Gambar utama atau placeholder. File asli dari folder hero dan kartu
+ * didahulukan bila tersedia, selain itu placeholder SVG dipakai.
  */
 function awm_placeholder_image( $variant = 'card' ) {
 	$files = array(
@@ -244,6 +245,22 @@ function awm_placeholder_image( $variant = 'card' ) {
 		'hero'   => 'placeholder-hero.svg',
 		'worker' => 'placeholder-worker.svg',
 	);
+
+	$real_files = array(
+		'card'   => 'assets/images/kartu/foto-kartu-default',
+		'detail' => 'assets/images/hero/hero-detail',
+		'hero'   => 'assets/images/hero/hero-arsip',
+		'worker' => 'assets/images/hero/pekerja-pendaftaran',
+	);
+
+	if ( isset( $real_files[ $variant ] ) ) {
+		foreach ( array( 'jpg', 'jpeg', 'png', 'webp' ) as $ext ) {
+			$relative = $real_files[ $variant ] . '.' . $ext;
+			if ( file_exists( get_template_directory() . '/' . $relative ) ) {
+				return get_template_directory_uri() . '/' . $relative;
+			}
+		}
+	}
 
 	$file = isset( $files[ $variant ] ) ? $files[ $variant ] : $files['card'];
 

@@ -109,7 +109,7 @@ npm run dev     # watch saat pengembangan
 - Langkah 2 (Data Kontak) dan langkah 3 (Konfirmasi Pendaftaran) form bertahap mengikuti pola langkah 1: gaya, validasi, dan tombol yang sama.
 - Panel modul kedua pada Design1.1 tertulis "Kelompok Dasar" dua kali. Panel kedua diasumsikan "Kelompok Inti", panel ketiga "Kelompok Penunjang".
 - Warna dan ukuran mengikuti token DESIGN.md yang berasal dari eyedropper desain.
-- Aset asli (logo, foto hero, foto kartu, logo ALPK3 dan ISO) belum tersedia sebagai file. Tema memakai placeholder yang jujur: wordmark teks "FC / Fresh Consultant", gambar SVG placeholder di `assets/images/`, teks "ALPK3 Indonesia", dan lingkaran teks "ISO" di footer. Ganti file tersebut atau gambar unggulan post bila aset asli tersedia.
+- Aset asli (logo, foto hero, foto kartu, logo ALPK3 dan ISO) belum tersedia sebagai file utuh. Tema memakai placeholder yang jujur: wordmark teks "FC / Fresh Consultant", gambar SVG placeholder, teks "ALPK3 Indonesia", dan lingkaran teks "ISO" di footer. Folder penampung aset asli sudah disiapkan di `assets/images/hero/`, `assets/images/kartu/`, dan `assets/images/logo/` dengan panduan nama file di `assets/images/README.md`. Tema otomatis memakai foto dari folder hero dan kartu bila file dengan nama yang diharapkan tersedia.
 - Halaman Beranda, Tentang Kami, Artikel, Aktivitas, dan Kontak memakai template dasar (`front-page.php`, `page.php`, `index.php`) karena tidak ada desain khusus untuk halaman itu.
 - Ejaan pada desain diperbaiki: "Lengkapi data secara bertahap", "Masukkan", dan "perusahaan".
 
