@@ -1,0 +1,14 @@
+{
+  "name": "arena-wisata-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tema WordPress Fresh Consultant (PT Fresh Galang Mandiri)",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/css/app.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/app.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
