@@ -4,3 +4,5 @@ Thumbs.db
 *.log
 .agents/
 .opencode/
+DESIGN.md
+AGENTS.md
