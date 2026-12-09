@@ -133,7 +133,7 @@ $awm_email   = awm_option( 'awm_email' );
 					<?php foreach ( $awm_socials as $social ) : ?>
 						<li>
 							<a class="awm-social" href="<?php echo esc_url( $social['url'] ); ?>" aria-label="<?php echo esc_attr( $social['label'] ); ?>" target="_blank" rel="noopener noreferrer">
-								<?php echo awm_icon( $social['name'], 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo awm_icon( $social['name'], 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</a>
 						</li>
 					<?php endforeach; ?>

@@ -850,8 +850,8 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     border-radius: 9999px;
     background-color: var(--color-primary);
     color: #fff;
@@ -861,7 +861,7 @@
   .awm-social::after {
     content: "";
     position: absolute;
-    inset: -4px;
+    inset: -2px;
     border-radius: inherit;
   }
 

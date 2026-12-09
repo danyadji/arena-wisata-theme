@@ -32,7 +32,7 @@ Alasan keputusan visual:
 3. Buka Settings, Permalinks, pilih Post name, lalu simpan.
 4. Buat halaman Beranda dan halaman dengan slug `pendaftaran`. Halaman slug `pendaftaran` otomatis memakai template `page-pendaftaran.php`. Atur Beranda sebagai halaman depan di Settings, Reading.
 5. Buat menu dan tetapkan ke lokasi Menu Utama di Appearance, Menus. Struktur menu contoh: Beranda, Tentang Kami, Pelatihan dengan anak menu Sertifikasi dan Non Sertifikasi, Artikel, Aktivitas, Kontak.
-6. Isi kontak dan tautan sosial di Appearance, Customize, Kontak dan Sosial. Ikon sosial hanya tampil bila URL diisi. Nomor telepon, email, dan alamat memakai nilai bawaan bila Customizer masih kosong.
+6. Isi kontak dan tautan sosial di Appearance, Customize, Kontak dan Sosial. Ikon sosial selalu tampil di footer. Tautan sementara mengarah ke situs resmi platform sampai URL profil Anda isi di Customizer. Nomor telepon, email, dan alamat memakai nilai bawaan bila Customizer masih kosong.
 
 Tidak perlu menjalankan npm untuk memakai tema ini. `assets/css/app.css` adalah hasil build dan ikut di dalam ZIP.
 

@@ -394,32 +394,47 @@ function awm_button( $args = array() ) {
 }
 
 /**
- * Daftar tautan sosial yang sudah diisi pemilik situs.
+ * Daftar tautan sosial untuk footer.
  *
- * @return array<int, array{name: string, url: string}>
+ * URL profil dari Customizer dipakai bila diisi. Bila masih kosong,
+ * tautan sementara mengarah ke situs resmi platform agar ikon tetap
+ * tampil dan berfungsi sampai URL profil resmi dimasukkan.
+ *
+ * @return array<int, array{name: string, label: string, url: string}>
  */
 function awm_social_links() {
 	$networks = array(
-		'linkedin'  => 'LinkedIn',
-		'instagram' => 'Instagram',
-		'facebook'  => 'Facebook',
-		'youtube'   => 'YouTube',
-		'tiktok'    => 'TikTok',
+		'linkedin'  => array(
+			'label'    => 'LinkedIn',
+			'fallback' => 'https://www.linkedin.com/',
+		),
+		'instagram' => array(
+			'label'    => 'Instagram',
+			'fallback' => 'https://www.instagram.com/',
+		),
+		'facebook'  => array(
+			'label'    => 'Facebook',
+			'fallback' => 'https://www.facebook.com/',
+		),
+		'youtube'   => array(
+			'label'    => 'YouTube',
+			'fallback' => 'https://www.youtube.com/',
+		),
+		'tiktok'    => array(
+			'label'    => 'TikTok',
+			'fallback' => 'https://www.tiktok.com/',
+		),
 	);
 
 	$links = array();
 
-	foreach ( $networks as $key => $label ) {
+	foreach ( $networks as $key => $network ) {
 		$url = trim( (string) awm_option( 'awm_social_' . $key ) );
 
-		if ( '' === $url ) {
-			continue;
-		}
-
 		$links[] = array(
-			'name' => $key,
-			'label' => $label,
-			'url'  => $url,
+			'name'  => $key,
+			'label' => $network['label'],
+			'url'   => '' !== $url ? $url : $network['fallback'],
 		);
 	}
 
