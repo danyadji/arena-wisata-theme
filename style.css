@@ -1,0 +1,17 @@
+/*
+Theme Name: Arena Wisata Theme
+Theme URI: https://github.com/
+Author: Dany Prasetyo Adji
+Description: Tema klasik untuk Fresh Consultant, penyedia pelatihan dan sertifikasi K3 di Yogyakarta.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: arena-wisata-theme
+*/
+
+/*
+Gaya tema dibangun dari src/input.css dengan Tailwind CLI dan dimuat dari assets/css/app.css.
+Berkas ini hanya menyimpan header tema yang dibaca WordPress.
+*/
