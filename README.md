@@ -136,17 +136,22 @@ npm run dev     # watch saat pengembangan
 
 ## Penggunaan AI
 
-| Bagian | Dibantu AI | Yang saya kerjakan atau perbaiki sendiri |
-| --- | --- | --- |
-| Setup tema, CPT, taksonomi, meta box, data contoh (Tahap 1) | Draf registrasi CPT `pelatihan` dan `pendaftaran`, taksonomi, definisi meta box, dan generator 22 data contoh | Menguji di dashboard Laragon. Memperbaiki term taksonomi yang kosong pada data impor CLI. Memastikan menu Pelatihan muncul dan meta tersimpan |
-| Tailwind, header, footer, tombol, container (Tahap 2) | Token warna dan komponen di `src/input.css`, header dengan status overlay, footer | Menemukan header overlay yang bertabrakan dengan utility Tailwind lalu memindahkannya ke kelas komponen. Memperbaiki overflow header pada lebar 1024px dan wordmark yang membungkus dua baris pada 360px |
-| Halaman daftar / arsip (Tahap 3) | Hero, pencarian, lima filter chip, dua grid, pagination | Menemukan bug parameter `hal_sert` hilang saat pindah halaman dan memperbaikinya. Menguji semua filter, pencarian, dan pagination halaman 2 lewat browser |
-| Halaman detail (Tahap 4) | Hero, bar info, tab, accordion, tabel jadwal, rekomendasi | Memperbaiki overflow horizontal di mobile dengan `min-w-0`. Menguji accordion, tab lengket, dan anchor jadwal |
-| Form samping dan bertahap (Tahap 5) | Validasi client dan server, AJAX, toast, honeypot, rate limit, penyimpanan CPT | Menemukan atribut `data-awm-*` yang terbuang oleh helper tombol sehingga navigasi langkah mati, lalu memperbaikinya. Membuat Pesan wajib sesuai PRD termasuk validasi server. Menguji rate limit 429 dan alur tiga langkah sampai sukses |
-| Animasi dan responsif (Tahap 6) | AOS pada hero dan grid, menu HP, status header saat scroll | Menguji enam lebar layar (320 sampai 1440px) dan menu mobile. Menambah penutupan menu dengan Escape untuk chip filter |
-| README, AI-LOG, screenshot, uji ZIP (Tahap 7) | Draf dokumen dan skrip pengujian | Memverifikasi isi dokumen terhadap PRD, membersihkan data QA, dan menguji instalasi dari ZIP yang diekstrak ke folder tema lain |
+Tema ini dikerjakan dengan bantuan AI untuk penulisan kode dan dokumen. Saya tetap mengarahkan kebutuhan, menyediakan aset dan materi, menguji hasil di Laragon dan browser, lalu memutuskan perbaikan apa yang perlu dilakukan. Pembagiannya jujur sebagai berikut.
 
-### Bug nyata yang ditemukan
+### 1. Bagian yang dibantu AI
+
+| Bagian | Hasil bantuan AI |
+| --- | --- |
+| Setup tema dan struktur data | Draf registrasi CPT `pelatihan`, `pendaftaran`, `artikel`, dan `aktivitas`, taksonomi, meta box pelatihan, Customizer kontak dan sosial, serta generator data contoh sebanyak 22 pelatihan, halaman, dan menu |
+| Tampilan semua halaman | Draf template beranda, arsip dan detail pelatihan, pendaftaran bertahap, artikel, aktivitas, kontak, dan tentang kami. Token warna dan komponen Tailwind di `src/input.css` disusun dari DESIGN.md |
+| Form dan keamanan | Logika validasi client dan server, AJAX, toast, nonce, honeypot, rate limit per menit, fallback tanpa JavaScript, dan penyimpanan sebagai post pendaftaran privat |
+| Aset logo | Pemrosesan logo Fresh Consultant dari `logo2.png` menjadi versi transparan putih dan gelap, serta crop dan resize logo ALPK3 dan ISO memakai GD |
+| Pengujian | Skrip Puppeteer untuk menguji filter dan pagination, kedua form, responsif pada lebar 320 sampai 1440px, menu mobile, mode tanpa JavaScript, dan status seluruh tautan internal |
+| Dokumentasi | Draf README.md, AI-LOG.md, dan panduan instalasi termasuk cara menjalankan proyek dari nol di laptop lain |
+
+### 2. Bagian yang diperbaiki setelah pengujian
+
+Bug berikut ditemukan saat tema diuji di Laragon dan browser. Penyebabnya dianalisis, lalu diperbaiki dan diuji ulang sampai bersih:
 
 1. Pagination arsip kehilangan halaman. Penyebab: parameter `hal_sert` dan `hal_non` dihapus dari URL setelah override diterapkan di `awm_archive_url_with()`. Perbaikan: terapkan override setelah penghapusan. Hasil: tautan halaman 2 menjadi `?hal_sert=2` dan menampilkan 3 kartu terakhir.
 2. Atribut data kosong terbuang. Penyebab: helper `awm_button()` melewatkan atribut bernilai string kosong sehingga `data-awm-submit`, `data-awm-next`, dan `data-awm-back` tidak pernah ter-render. Akibatnya navigasi langkah formulir dan status loading AJAX mati. Perbaikan: pertahankan atribut kosong yang memang disengaja.
@@ -155,3 +160,13 @@ npm run dev     # watch saat pengembangan
 5. Overflow horizontal pada detail di mobile. Penyebab: kolom kiri tidak memiliki `min-w-0` sehingga konten tabel memaksa halaman melebar. Perbaikan: tambahkan `min-w-0` pada kolom utama.
 6. Header melebar 8px pada 1024px. Penyebab: jarak menu 40px ditambah tombol Hubungi Kami melebihi lebar kontainer. Perbaikan: jarak menu `gap-5` dan `xl:gap-10` pada `header.php`.
 7. Wordmark membungkus dua baris pada 360px. Penyebab: teks merek dapat menyusut bebas. Perbaikan: `whitespace-nowrap` pada wordmark dan tombol Menu menjadi ikon saja di bawah 390px dengan target sentuh tetap 44px.
+8. Logo transparan tampil berlatar hitam. Penyebab: `imagecrop()` pada GD menghilangkan kanal alfa saat hasil olahan disimpan sebagai PNG. Perbaikan: konversi hasil crop ke truecolor dengan `imagesavealpha` sebelum disimpan, lalu verifikasi alfa sudut file.
+9. Menu utama tertimpa saat ditata lewat CLI. Penyebab: `wp_update_nav_menu_item()` dengan argumen parsial menimpa judul dan URL semua item, termasuk menghilangkan induk submenu Sertifikasi dan Non Sertifikasi. Perbaikan: pulihkan seluruh item dengan argumen lengkap dari data sebelum kerusakan, termasuk parent submenu Pelatihan.
+10. Konten AOS tidak terlihat tanpa JavaScript. Penyebab: CSS AOS menyembunyikan elemen `data-aos` dengan opacity 0 sampai animasi berjalan, dan tanpa JavaScript animasi itu tidak pernah terjadi. Perbaikan: tambah kelas `js` pada `<html>` lewat skrip inline kecil dan CSS yang memaksa semua `[data-aos]` tampil penuh bila kelas tersebut tidak ada.
+
+### 3. Yang saya kerjakan sendiri
+
+- Menyiapkan instalasi WordPress lokal di Laragon dan membuat repositori GitHub proyek.
+- Menyediakan dan menaruh aset asli: foto `hero1.jpg` dan `hero2.jpg`, logo Fresh Consultant, logo ALPK3 Indonesia, serta logo ISO 9001:2015 dan ISO 45001:2018.
+- Menentukan arah pengembangan lanjutan lewat brief dan contoh desain: navbar transparan dengan logo putih dan gelap, hero beranda dan arsip pelatihan, bentuk lencana footer pill dan lingkaran, pembuatan CPT Artikel dan Aktivitas, redesign halaman kontak, isi halaman Tentang Kami dari bahan yang saya upload, setiap tahap menu CPT di dashboard, sampai nama tema "DANY - Arena Wisata Theme".
+- Membuat artikel uji lewat dashboard dan memeriksa tampilan melalui screenshot untuk memberi umpan balik perbaikan, antara lain penyamaan ukuran font dan warna tombol halaman kontak.
