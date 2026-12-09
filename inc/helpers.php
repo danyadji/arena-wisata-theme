@@ -768,6 +768,8 @@ function awm_form_config() {
 		'strings' => array(
 			'required'    => __( 'Isian ini belum diisi.', 'arena-wisata-theme' ),
 			'namaEmpty'   => __( 'Nama lengkap belum diisi.', 'arena-wisata-theme' ),
+			'namaDepanEmpty' => __( 'Nama depan belum diisi.', 'arena-wisata-theme' ),
+			'namaBelakangEmpty' => __( 'Nama belakang belum diisi.', 'arena-wisata-theme' ),
 			'companyEmpty' => __( 'Nama perusahaan belum diisi.', 'arena-wisata-theme' ),
 			'titleEmpty'  => __( 'Judul pelatihan belum diisi.', 'arena-wisata-theme' ),
 			'pesanEmpty'  => __( 'Pesan belum diisi.', 'arena-wisata-theme' ),

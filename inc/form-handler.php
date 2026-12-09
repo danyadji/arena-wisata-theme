@@ -33,26 +33,50 @@ function awm_process_pendaftaran( $data ) {
 	}
 
 	$fields = array(
-		'nama'       => isset( $data['nama'] ) ? sanitize_text_field( $data['nama'] ) : '',
-		'perusahaan' => isset( $data['perusahaan'] ) ? sanitize_text_field( $data['perusahaan'] ) : '',
-		'email'      => isset( $data['email'] ) ? sanitize_email( $data['email'] ) : '',
-		'hp'         => isset( $data['hp'] ) ? sanitize_text_field( $data['hp'] ) : '',
-		'judul'      => isset( $data['judul'] ) ? sanitize_text_field( $data['judul'] ) : '',
-		'pesan'      => isset( $data['pesan'] ) ? sanitize_textarea_field( $data['pesan'] ) : '',
-		'jabatan'    => isset( $data['jabatan'] ) ? sanitize_text_field( $data['jabatan'] ) : '',
-		'jumlah'     => isset( $data['jumlah'] ) ? absint( $data['jumlah'] ) : 0,
-		'catatan'    => isset( $data['catatan'] ) ? sanitize_textarea_field( $data['catatan'] ) : '',
-		'form'       => isset( $data['form_type'] ) ? sanitize_key( $data['form_type'] ) : 'samping',
+		'nama'            => isset( $data['nama'] ) ? sanitize_text_field( $data['nama'] ) : '',
+		'nama_depan'    => isset( $data['nama_depan'] ) ? sanitize_text_field( $data['nama_depan'] ) : '',
+		'nama_belakang' => isset( $data['nama_belakang'] ) ? sanitize_text_field( $data['nama_belakang'] ) : '',
+		'perusahaan'    => isset( $data['perusahaan'] ) ? sanitize_text_field( $data['perusahaan'] ) : '',
+		'email'         => isset( $data['email'] ) ? sanitize_email( $data['email'] ) : '',
+		'hp'            => isset( $data['hp'] ) ? sanitize_text_field( $data['hp'] ) : '',
+		'judul'         => isset( $data['judul'] ) ? sanitize_text_field( $data['judul'] ) : '',
+		'pesan'         => isset( $data['pesan'] ) ? sanitize_textarea_field( $data['pesan'] ) : '',
+		'jabatan'       => isset( $data['jabatan'] ) ? sanitize_text_field( $data['jabatan'] ) : '',
+		'jumlah'        => isset( $data['jumlah'] ) ? absint( $data['jumlah'] ) : 0,
+		'catatan'       => isset( $data['catatan'] ) ? sanitize_textarea_field( $data['catatan'] ) : '',
+		'form'          => isset( $data['form_type'] ) ? sanitize_key( $data['form_type'] ) : 'samping',
 	);
+
+	if ( 'kontak' === $fields['form'] ) {
+		$fields['nama'] = trim( $fields['nama_depan'] . ' ' . $fields['nama_belakang'] );
+
+		if ( '' === $fields['judul'] ) {
+			$fields['judul'] = __( 'Pesan Kontak', 'arena-wisata-theme' );
+		}
+	}
 
 	$errors = array();
 
-	if ( '' === $fields['nama'] ) {
-		$errors['nama'] = __( 'Nama lengkap belum diisi.', 'arena-wisata-theme' );
-	}
+	if ( 'kontak' === $fields['form'] ) {
+		if ( '' === $fields['nama_depan'] ) {
+			$errors['nama_depan'] = __( 'Nama depan belum diisi.', 'arena-wisata-theme' );
+		}
 
-	if ( '' === $fields['perusahaan'] ) {
-		$errors['perusahaan'] = __( 'Nama perusahaan belum diisi.', 'arena-wisata-theme' );
+		if ( '' === $fields['nama_belakang'] ) {
+			$errors['nama_belakang'] = __( 'Nama belakang belum diisi.', 'arena-wisata-theme' );
+		}
+
+		if ( '' === $fields['pesan'] ) {
+			$errors['pesan'] = __( 'Pesan belum diisi.', 'arena-wisata-theme' );
+		}
+	} else {
+		if ( '' === $fields['nama'] ) {
+			$errors['nama'] = __( 'Nama lengkap belum diisi.', 'arena-wisata-theme' );
+		}
+
+		if ( '' === $fields['perusahaan'] ) {
+			$errors['perusahaan'] = __( 'Nama perusahaan belum diisi.', 'arena-wisata-theme' );
+		}
 	}
 
 	if ( '' === $fields['email'] ) {
@@ -61,22 +85,24 @@ function awm_process_pendaftaran( $data ) {
 		$errors['email'] = __( 'Format email belum benar, contoh: nama@perusahaan.com.', 'arena-wisata-theme' );
 	}
 
-	if ( '' === $fields['hp'] ) {
-		$errors['hp'] = __( 'Nomor HP belum diisi.', 'arena-wisata-theme' );
-	} elseif ( ! preg_match( '/^[0-9+\-\s]{6,20}$/', $fields['hp'] ) ) {
-		$errors['hp'] = __( 'Nomor HP hanya boleh berisi angka, spasi, tanda +, dan -.', 'arena-wisata-theme' );
-	}
+	if ( 'kontak' !== $fields['form'] ) {
+		if ( '' === $fields['hp'] ) {
+			$errors['hp'] = __( 'Nomor HP belum diisi.', 'arena-wisata-theme' );
+		} elseif ( ! preg_match( '/^[0-9+\-\s]{6,20}$/', $fields['hp'] ) ) {
+			$errors['hp'] = __( 'Nomor HP hanya boleh berisi angka, spasi, tanda +, dan -.', 'arena-wisata-theme' );
+		}
 
-	if ( '' === $fields['judul'] ) {
-		$errors['judul'] = __( 'Judul pelatihan belum diisi.', 'arena-wisata-theme' );
-	}
+		if ( '' === $fields['judul'] ) {
+			$errors['judul'] = __( 'Judul pelatihan belum diisi.', 'arena-wisata-theme' );
+		}
 
-	if ( 'samping' === $fields['form'] && '' === $fields['pesan'] ) {
-		$errors['pesan'] = __( 'Pesan belum diisi.', 'arena-wisata-theme' );
-	}
+		if ( 'samping' === $fields['form'] && '' === $fields['pesan'] ) {
+			$errors['pesan'] = __( 'Pesan belum diisi.', 'arena-wisata-theme' );
+		}
 
-	if ( 'bertahap' === $fields['form'] && $fields['jumlah'] < 1 ) {
-		$errors['jumlah'] = __( 'Jumlah peserta harus bilangan bulat lebih dari 0.', 'arena-wisata-theme' );
+		if ( 'bertahap' === $fields['form'] && $fields['jumlah'] < 1 ) {
+			$errors['jumlah'] = __( 'Jumlah peserta harus bilangan bulat lebih dari 0.', 'arena-wisata-theme' );
+		}
 	}
 
 	if ( $errors ) {

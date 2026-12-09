@@ -18,6 +18,8 @@
   var phonePattern = /^[0-9+\-\s]{6,20}$/;
   var requiredMessages = {
     nama: strings.namaEmpty,
+    nama_depan: strings.namaDepanEmpty,
+    nama_belakang: strings.namaBelakangEmpty,
     perusahaan: strings.companyEmpty,
     judul: strings.titleEmpty,
     pesan: strings.pesanEmpty,
@@ -195,6 +197,27 @@
   }
 
   document.querySelectorAll('form[data-awm-form="samping"]').forEach(function (form) {
+    bindLiveValidation(form);
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var result = validateScope(form, form);
+      if (!result.ok) {
+        result.first.focus();
+        window.awmToast(strings.required, 'error');
+        return;
+      }
+
+      send(form, form.querySelector('[data-awm-submit]')).then(function (payload) {
+        if (payload) {
+          handleSuccess(form, payload);
+        }
+      });
+    });
+  });
+
+  document.querySelectorAll('form[data-awm-form="kontak"]').forEach(function (form) {
     bindLiveValidation(form);
 
     form.addEventListener('submit', function (event) {
