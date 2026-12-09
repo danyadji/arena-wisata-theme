@@ -26,7 +26,7 @@ Langkah instalasi:
    git clone https://github.com/danyadji/arena-wisata-theme.git arena-wisata-theme
    ```
 
-   Alternatif tanpa Git: unduh ZIP dari GitHub lewat tombol Code, Download ZIP, ekstrak, lalu rename folder hasilnya menjadi `arena-wisata-theme` di dalam `wp-content/themes/`. Tema juga bisa dipasang lewat Appearance, Themes, Add New, Upload Theme dari ZIP tersebut.
+   Alternatif tanpa Git: unduh ZIP dari GitHub lewat tombol Code, Download ZIP, lalu ekstrak. Folder hasil ekstrak biasanya bernama `arena-wisata-theme-main`, rename folder itu menjadi `arena-wisata-theme`, lalu pindahkan ke dalam `wp-content/themes/`. Jangan sebarkan isi foldernya langsung ke folder `themes/`, karena WordPress membaca satu tema dari satu folder yang berisi `style.css`. Tema juga bisa dipasang lewat Appearance, Themes, Add New, Upload Theme dari ZIP tersebut.
 4. Aktifkan tema di wp-admin: Appearance, Themes, DANY - Arena Wisata Theme, Activate. Tidak perlu menjalankan npm karena CSS hasil build sudah ada di repositori.
 5. Buka Settings, Permalinks, pilih Post name, lalu simpan. Di Apache Laragon permalink langsung bekerja. Bila menu-menu menampilkan error 404, simpan ulang pengaturan permalink sekali lagi.
 6. Impor data contoh lewat Tools, Data Contoh, Impor data contoh. Ini membuat 22 pelatihan (15 Sertifikasi dan 7 Non Sertifikasi), halaman Beranda, Tentang Kami, Kontak, dan Pendaftaran, menu utama, dan menetapkan Beranda sebagai halaman depan. Impor aman dijalankan berulang karena pelatihan dikenali dari meta `_awm_demo_key` sehingga tidak ganda.
