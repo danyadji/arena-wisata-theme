@@ -25,6 +25,27 @@ Alasan keputusan visual:
 - Koneksi internet saat halaman dimuat. Font Inter, AOS, dan Toastify dimuat dari CDN (jsDelivr dengan versi terpin).
 - Node.js hanya dibutuhkan bila Anda ingin mengubah gaya. Tema tetap bekerja penuh tanpa Node karena CSS hasil build sudah disertakan.
 
+## Menjalankan Proyek dari Nol di Laptop Lain
+
+Repositori ini berisi tema WordPress (`arena-wisata-theme`). WordPress dan database diinstall terpisah di tiap laptop, jadi clone repositori saja belum langsung menjadi situs yang berjalan. Langkah lengkapnya:
+
+1. Install Laragon (Windows) atau XAMPP, lalu jalankan Apache dan MySQL.
+2. Download WordPress 6.x dari wordpress.org, ekstrak ke folder web server, misalnya `C:\laragon\www\arena-wisata\wordpress`. Buat database baru (misalnya `arena-wisata`) lewat phpMyAdmin, lalu buka `http://localhost/arena-wisata/wordpress/wp-admin/install.php` dan selesaikan instalasi dengan judul situs dan akun admin pilihan Anda. Database dan akun admin ini hanya ada di laptop Anda, tidak ikut di GitHub.
+3. Ambil tema ini ke dalam folder tema. Folder tujuan wajib bernama `arena-wisata-theme`:
+
+   ```bash
+   cd C:\laragon\www\arena-wisata\wordpress\wp-content\themes
+   git clone https://github.com/danyadji/arena-wisata-theme.git arena-wisata-theme
+   ```
+
+   Alternatif tanpa Git: unduh ZIP dari GitHub lewat tombol Code, Download ZIP, ekstrak, lalu rename folder hasilnya menjadi `arena-wisata-theme` di dalam `wp-content/themes/`.
+4. Aktifkan tema di wp-admin: Appearance, Themes, Arena Wisata Theme, Activate. Tidak perlu menjalankan npm karena CSS hasil build sudah ada di repositori.
+5. Buka Settings, Permalinks, pilih Post name, lalu simpan. Di Apache Laragon permalink langsung bekerja. Bila menu-menu menampilkan error 404, simpan ulang pengaturan permalink sekali lagi.
+6. Impor data contoh lewat Tools, Data Contoh, Impor data contoh. Ini membuat 22 pelatihan, halaman Beranda, Tentang Kami, Kontak, dan Pendaftaran, menu utama, dan menetapkan Beranda sebagai halaman depan. Penjelasan rincinya ada di bagian Data contoh.
+7. Situs siap dibuka di `http://localhost/arena-wisata/wordpress/`. Untuk pembaruan tema nanti, jalankan `git pull` di dalam folder tema.
+
+Catatan: gambar hero beranda, hero arsip pelatihan, logo navbar dan footer, serta ikon sosial sudah ada di repositori. Gambar unggulan per pelatihan belum terisi pada data contoh, jadi kartu pelatihan memakai placeholder yang sama sampai Gambar Unggulan ditambahkan di tiap pelatihan lewat dashboard. Bila tampilan polos tanpa gaya, pastikan clone lengkap, atau jalankan `npm install` lalu `npm run build` di folder tema bila Node.js tersedia.
+
 ## Cara install
 
 1. Salin folder tema ke `wp-content/themes/`, atau unggah ZIP lewat Appearance, Themes, Add New, Upload Theme.
