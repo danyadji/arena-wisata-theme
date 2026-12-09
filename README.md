@@ -136,7 +136,7 @@ npm run dev     # watch saat pengembangan
 
 ## Penggunaan AI
 
-Tema ini dikerjakan dengan bantuan AI untuk penulisan kode dan dokumen. Saya tetap mengarahkan kebutuhan, menyediakan aset dan materi, menguji hasil di Laragon dan browser, lalu memutuskan perbaikan apa yang perlu dilakukan. Pembagiannya jujur sebagai berikut.
+Saya mengerjakan tema ini sebagai proyek pretest dan memakai AI sebagai asisten untuk mempercepat penulisan bagian yang berulang, bukan untuk menggantikan keseluruhan pekerjaan. Keputusan kebutuhan, desain, isi, dan aset berasal dari saya berdasarkan PRD dan DESIGN.md dari panitia, ditambah contoh desain yang saya kumpulkan selama pengerjaan. Setiap hasil dari AI saya jalankan dan periksa dulu di Laragon serta browser, baru dinyatakan selesai bila tampil dan berfungsi benar.
 
 ### 1. Bagian yang dibantu AI
 
@@ -151,7 +151,7 @@ Tema ini dikerjakan dengan bantuan AI untuk penulisan kode dan dokumen. Saya tet
 
 ### 2. Bagian yang diperbaiki setelah pengujian
 
-Bug berikut ditemukan saat tema diuji di Laragon dan browser. Penyebabnya dianalisis, lalu diperbaiki dan diuji ulang sampai bersih:
+Selama pengujian tiap tahap di dashboard dan browser, saya menemukan masalah berikut. Penyebabnya saya telusuri satu per satu, perbaikannya diterapkan, lalu saya uji ulang sampai bersih:
 
 1. Pagination arsip kehilangan halaman. Penyebab: parameter `hal_sert` dan `hal_non` dihapus dari URL setelah override diterapkan di `awm_archive_url_with()`. Perbaikan: terapkan override setelah penghapusan. Hasil: tautan halaman 2 menjadi `?hal_sert=2` dan menampilkan 3 kartu terakhir.
 2. Atribut data kosong terbuang. Penyebab: helper `awm_button()` melewatkan atribut bernilai string kosong sehingga `data-awm-submit`, `data-awm-next`, dan `data-awm-back` tidak pernah ter-render. Akibatnya navigasi langkah formulir dan status loading AJAX mati. Perbaikan: pertahankan atribut kosong yang memang disengaja.
@@ -164,9 +164,10 @@ Bug berikut ditemukan saat tema diuji di Laragon dan browser. Penyebabnya dianal
 9. Menu utama tertimpa saat ditata lewat CLI. Penyebab: `wp_update_nav_menu_item()` dengan argumen parsial menimpa judul dan URL semua item, termasuk menghilangkan induk submenu Sertifikasi dan Non Sertifikasi. Perbaikan: pulihkan seluruh item dengan argumen lengkap dari data sebelum kerusakan, termasuk parent submenu Pelatihan.
 10. Konten AOS tidak terlihat tanpa JavaScript. Penyebab: CSS AOS menyembunyikan elemen `data-aos` dengan opacity 0 sampai animasi berjalan, dan tanpa JavaScript animasi itu tidak pernah terjadi. Perbaikan: tambah kelas `js` pada `<html>` lewat skrip inline kecil dan CSS yang memaksa semua `[data-aos]` tampil penuh bila kelas tersebut tidak ada.
 
-### 3. Yang saya kerjakan sendiri
+### 3. Yang saya kerjakan dan tentukan sendiri
 
 - Menyiapkan instalasi WordPress lokal di Laragon dan membuat repositori GitHub proyek.
 - Menyediakan dan menaruh aset asli: foto `hero1.jpg` dan `hero2.jpg`, logo Fresh Consultant, logo ALPK3 Indonesia, serta logo ISO 9001:2015 dan ISO 45001:2018.
-- Menentukan arah pengembangan lanjutan lewat brief dan contoh desain: navbar transparan dengan logo putih dan gelap, hero beranda dan arsip pelatihan, bentuk lencana footer pill dan lingkaran, pembuatan CPT Artikel dan Aktivitas, redesign halaman kontak, isi halaman Tentang Kami dari bahan yang saya upload, setiap tahap menu CPT di dashboard, sampai nama tema "DANY - Arena Wisata Theme".
-- Membuat artikel uji lewat dashboard dan memeriksa tampilan melalui screenshot untuk memberi umpan balik perbaikan, antara lain penyamaan ukuran font dan warna tombol halaman kontak.
+- Menentukan arah pengembangan lanjutan lewat brief dan contoh desain yang saya kumpulkan: navbar transparan dengan logo putih dan gelap, hero beranda dan arsip pelatihan, bentuk lencana footer pill dan lingkaran, pembuatan CPT Artikel dan Aktivitas, redesign halaman kontak, isi halaman Tentang Kami dari bahan yang saya upload, setiap tahap menu CPT di dashboard, sampai nama tema "DANY - Arena Wisata Theme".
+- Menguji tampilan secara visual lewat screenshot dan melaporkan ketidaksesuaian yang saya lihat untuk diperbaiki, antara lain menu dashboard Artikel dan Aktivitas yang belum ada, penempatan gambar hero, bentuk kartu artikel, ukuran font halaman kontak yang berbeda, dan warna tombol kontak.
+- Membuat artikel uji lewat dashboard, memeriksa hasil di browser, dan memutuskan file internal seperti DESIGN.md, PRD.md, dan AI-LOG.md tidak dipublikasikan ke GitHub.
