@@ -247,17 +247,19 @@ function awm_placeholder_image( $variant = 'card' ) {
 	);
 
 	$real_files = array(
-		'card'   => 'assets/images/kartu/foto-kartu-default',
-		'detail' => 'assets/images/hero/hero-detail',
-		'hero'   => 'assets/images/hero/hero-arsip',
-		'worker' => 'assets/images/hero/pekerja-pendaftaran',
+		'card'   => array( 'assets/images/kartu/foto-kartu-default' ),
+		'detail' => array( 'assets/images/hero/hero-detail' ),
+		'hero'   => array( 'assets/images/hero/hero2', 'assets/images/hero/hero-arsip' ),
+		'worker' => array( 'assets/images/hero/pekerja-pendaftaran' ),
 	);
 
 	if ( isset( $real_files[ $variant ] ) ) {
-		foreach ( array( 'jpg', 'jpeg', 'png', 'webp' ) as $ext ) {
-			$relative = $real_files[ $variant ] . '.' . $ext;
-			if ( file_exists( get_template_directory() . '/' . $relative ) ) {
-				return get_template_directory_uri() . '/' . $relative;
+		foreach ( $real_files[ $variant ] as $base ) {
+			foreach ( array( 'jpg', 'jpeg', 'png', 'webp' ) as $ext ) {
+				$relative = $base . '.' . $ext;
+				if ( file_exists( get_template_directory() . '/' . $relative ) ) {
+					return get_template_directory_uri() . '/' . $relative;
+				}
 			}
 		}
 	}

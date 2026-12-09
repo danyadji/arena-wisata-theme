@@ -7,11 +7,11 @@ Taruh gambar asli di folder ini. Tema otomatis memakainya bila nama file sesuai,
 | Nama file | Dipakai di | Ukuran disarankan |
 | --- | --- | --- |
 | `hero1.jpg` | Hero beranda (sudah terpasang) | File saat ini 4992x3328 sebesar 1,8 MB, pertimbangkan kompres sebelum produksi |
-| `hero-arsip.jpg` | Hero halaman daftar pelatihan | 1600x900 atau lebih besar |
+| `hero2.jpg` | Hero halaman arsip pelatihan (sudah terpasang) | File saat ini 4032x3024 sebesar 3,2 MB, pertimbangkan kompres sebelum produksi |
 | `hero-detail.jpg` | Hero halaman detail pelatihan | 1200x900 atau lebih besar |
 | `pekerja-pendaftaran.jpg` | Panel kiri form pendaftaran | Persegi, minimal 580x580 |
 
-Format yang didukung tema: `.jpg`, `.jpeg`, `.png`, `.webp`. Cukup sediakan satu file per nama.
+Format yang didukung tema: `.jpg`, `.jpeg`, `.png`, `.webp`. Cukup sediakan satu file per nama. Nama `hero-arsip` tetap didukung sebagai cadangan bila `hero2` tidak ada.
 
 ## `kartu/` foto kartu cadangan
 

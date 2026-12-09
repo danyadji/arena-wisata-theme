@@ -131,7 +131,7 @@ $has_active     = (bool) $active_filters || ! empty( $filters['s'] );
 get_header();
 ?>
 <section class="relative isolate -mt-16 min-h-[560px] overflow-hidden lg:-mt-20 lg:min-h-[650px]">
-	<img class="absolute inset-0 -z-20 h-full w-full object-cover" src="<?php echo esc_url( awm_placeholder_image( 'hero' ) ); ?>" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+	<img class="absolute inset-0 -z-20 h-full w-full object-cover" src="<?php echo esc_url( awm_placeholder_image( 'hero' ) ); ?>" width="1600" height="1200" alt="" fetchpriority="high" decoding="async">
 	<div class="awm-hero-media absolute inset-0 -z-10" aria-hidden="true"></div>
 
 	<div class="awm-container flex min-h-[560px] items-center pb-16 pt-28 lg:min-h-[650px] lg:pb-20 lg:pt-32">
