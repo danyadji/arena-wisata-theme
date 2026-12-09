@@ -60,6 +60,31 @@ function awm_register_post_types() {
 	);
 
 	register_post_type(
+		'aktivitas',
+		array(
+			'labels'        => array(
+				'name'               => __( 'Aktivitas', 'arena-wisata-theme' ),
+				'singular_name'      => __( 'Aktivitas', 'arena-wisata-theme' ),
+				'add_new_item'       => __( 'Tambah Aktivitas', 'arena-wisata-theme' ),
+				'edit_item'          => __( 'Ubah Aktivitas', 'arena-wisata-theme' ),
+				'new_item'           => __( 'Aktivitas Baru', 'arena-wisata-theme' ),
+				'view_item'          => __( 'Lihat Aktivitas', 'arena-wisata-theme' ),
+				'search_items'       => __( 'Cari Aktivitas', 'arena-wisata-theme' ),
+				'not_found'          => __( 'Belum ada aktivitas.', 'arena-wisata-theme' ),
+				'all_items'          => __( 'Semua Aktivitas', 'arena-wisata-theme' ),
+				'menu_name'          => __( 'Aktivitas', 'arena-wisata-theme' ),
+			),
+			'public'        => true,
+			'has_archive'   => true,
+			'rewrite'       => array( 'slug' => 'aktivitas', 'with_front' => false ),
+			'menu_icon'     => 'dashicons-calendar-alt',
+			'menu_position' => 6,
+			'supports'      => array( 'title', 'editor', 'thumbnail', 'excerpt', 'author' ),
+			'show_in_rest'  => false,
+		)
+	);
+
+	register_post_type(
 		'pendaftaran',
 		array(
 			'labels'              => array(

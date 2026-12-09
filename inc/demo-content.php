@@ -447,10 +447,6 @@ function awm_seed_pages() {
 			'title'   => 'Tentang Kami',
 			'content' => '<p>PT Fresh Galang Mandiri adalah penyedia pelatihan dan sertifikasi K3 di Yogyakarta. Kami melayani perusahaan dan perorangan yang membutuhkan pelatihan keselamatan kerja, audit K3, dan pengembangan kompetensi personel.</p><p>Kantor kami berada di Umbulharjo, Kota Yogyakarta. Hubungi kami untuk membahas kebutuhan pelatihan tim Anda.</p>',
 		),
-		'aktivitas'     => array(
-			'title'   => 'Aktivitas',
-			'content' => '<p>Dokumentasi kegiatan pelatihan dan sertifikasi akan tampil di halaman ini. Hubungi kami jika Anda membutuhkan informasi jadwal terbaru.</p>',
-		),
 		'kontak'        => array(
 			'title'   => 'Kontak',
 			'content' => '<p>Kantor: No. 41/B1, Perum Nitikan Jaya Residence Jl. Nitikan Baru, Sorosutan, Kec. Umbulharjo, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55162.</p><p>Telepon: (0274) 422-1986<br>Email: fresh_consultant@yahoo.com</p>',
@@ -578,7 +574,18 @@ function awm_seed_menus() {
 			)
 		);
 
-		foreach ( array( 'aktivitas', 'kontak' ) as $slug ) {
+		wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-title'  => __( 'Aktivitas', 'arena-wisata-theme' ),
+				'menu-item-url'    => awm_aktivitas_url(),
+				'menu-item-type'   => 'custom',
+				'menu-item-status' => 'publish',
+			)
+		);
+
+		foreach ( array( 'kontak' ) as $slug ) {
 			$page = get_page_by_path( $slug );
 			if ( ! $page instanceof WP_Post ) {
 				continue;
