@@ -34,4 +34,4 @@ Bila sebuah pelatihan punya Gambar Unggulan di dashboard, gambar itulah yang seb
 | `logo2.png` | Wordmark putih berlatar abu, 2960x1344, 3,8 MB | File sumber pembuatan dua versi transparan Fresh Consultant |
 | `logo1.png` | Biru polos `#1e4da8`, 302x156 | Hasil crop belum tepat, belum dipakai |
 
-Navbar memakai logo putih saat transparan di atas hero dan logo gelap saat navbar berubah putih setelah scroll. Footer memakai logo putih Fresh Consultant, ALPK3 di dalam kotak putih, dan kedua logo ISO. Semua teks placeholder logo sudah diganti gambar asli.
+Navbar memakai logo putih saat transparan di atas hero dan logo gelap saat navbar berubah putih setelah scroll. Footer memakai logo putih Fresh Consultant, ALPK3 di dalam pill putih, dan kedua logo ISO di dalam lingkaran putih. Semua teks placeholder logo sudah diganti gambar asli.

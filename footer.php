@@ -58,16 +58,16 @@ $awm_email   = awm_option( 'awm_email' );
 					</div>
 					<div>
 						<p class="mb-3 text-sm font-medium text-white/70"><?php esc_html_e( 'Tersertifikasi', 'arena-wisata-theme' ); ?></p>
-						<div class="flex items-center gap-2">
+						<div class="flex items-center gap-4">
 							<?php $awm_logo_iso9001 = awm_existing_image( 'assets/images/logo/logo-iso9001' ); ?>
 							<?php $awm_logo_iso45001 = awm_existing_image( 'assets/images/logo/logo-iso45001' ); ?>
 							<?php if ( $awm_logo_iso9001 ) : ?>
-								<img class="awm-cert-iso" src="<?php echo esc_url( $awm_logo_iso9001 ); ?>" width="480" height="481" alt="<?php esc_attr_e( 'ISO 9001:2015', 'arena-wisata-theme' ); ?>" loading="lazy" decoding="async">
+								<span class="awm-cert-iso-wrap"><img class="awm-cert-iso" src="<?php echo esc_url( $awm_logo_iso9001 ); ?>" width="480" height="481" alt="<?php esc_attr_e( 'ISO 9001:2015', 'arena-wisata-theme' ); ?>" loading="lazy" decoding="async"></span>
 							<?php else : ?>
 								<span class="grid h-12 w-12 place-items-center rounded-full border border-white/40 text-[11px] font-bold text-white">ISO</span>
 							<?php endif; ?>
 							<?php if ( $awm_logo_iso45001 ) : ?>
-								<img class="awm-cert-iso" src="<?php echo esc_url( $awm_logo_iso45001 ); ?>" width="480" height="481" alt="<?php esc_attr_e( 'ISO 45001:2018', 'arena-wisata-theme' ); ?>" loading="lazy" decoding="async">
+								<span class="awm-cert-iso-wrap"><img class="awm-cert-iso" src="<?php echo esc_url( $awm_logo_iso45001 ); ?>" width="480" height="481" alt="<?php esc_attr_e( 'ISO 45001:2018', 'arena-wisata-theme' ); ?>" loading="lazy" decoding="async"></span>
 							<?php else : ?>
 								<span class="grid h-12 w-12 place-items-center rounded-full border border-white/40 text-[11px] font-bold text-white">ISO</span>
 							<?php endif; ?>
