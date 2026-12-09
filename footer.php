@@ -9,7 +9,7 @@ $awm_footer_links = array(
 	array( 'label' => __( 'Beranda', 'arena-wisata-theme' ), 'url' => home_url( '/' ) ),
 	array( 'label' => __( 'Tentang Kami', 'arena-wisata-theme' ), 'url' => awm_page_url( 'tentang-kami' ) ),
 	array( 'label' => __( 'Kontak', 'arena-wisata-theme' ), 'url' => awm_page_url( 'kontak' ) ),
-	array( 'label' => __( 'Artikel', 'arena-wisata-theme' ), 'url' => awm_page_url( 'artikel' ) ),
+	array( 'label' => __( 'Artikel', 'arena-wisata-theme' ), 'url' => awm_artikel_url() ),
 	array( 'label' => __( 'Aktivitas', 'arena-wisata-theme' ), 'url' => awm_page_url( 'aktivitas' ) ),
 );
 

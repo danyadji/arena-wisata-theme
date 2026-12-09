@@ -301,6 +301,17 @@ function awm_logo_url( $variant = 'gelap' ) {
 }
 
 /**
+ * URL arsip artikel.
+ *
+ * @return string URL arsip CPT artikel.
+ */
+function awm_artikel_url() {
+	$url = get_post_type_archive_link( 'artikel' );
+
+	return $url ? $url : home_url( '/artikel/' );
+}
+
+/**
  * Tombol dengan varian dari sistem desain.
  *
  * @param array<string, mixed> $args Argumen tombol.
@@ -651,7 +662,7 @@ function awm_menu_fallback() {
 		array( 'label' => __( 'Beranda', 'arena-wisata-theme' ), 'url' => home_url( '/' ) ),
 		array( 'label' => __( 'Tentang Kami', 'arena-wisata-theme' ), 'url' => awm_page_url( 'tentang-kami' ) ),
 		array( 'label' => __( 'Pelatihan', 'arena-wisata-theme' ), 'url' => awm_archive_url() ),
-		array( 'label' => __( 'Artikel', 'arena-wisata-theme' ), 'url' => awm_page_url( 'artikel' ) ),
+		array( 'label' => __( 'Artikel', 'arena-wisata-theme' ), 'url' => awm_artikel_url() ),
 		array( 'label' => __( 'Aktivitas', 'arena-wisata-theme' ), 'url' => awm_page_url( 'aktivitas' ) ),
 		array( 'label' => __( 'Kontak', 'arena-wisata-theme' ), 'url' => awm_page_url( 'kontak' ) ),
 	);
