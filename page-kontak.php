@@ -44,9 +44,9 @@ $awm_maps    = 'https://www.google.com/maps/search/?api=1&query=' . urlencode( $
 				</div>
 
 				<p>
-					<a class="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-[15px] font-bold text-white transition-colors hover:bg-primary" href="<?php echo esc_url( $awm_tel ); ?>">
+					<a class="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-primary py-2 pl-6 pr-2 text-[15px] font-bold text-white transition-colors hover:bg-primary-dark" href="<?php echo esc_url( $awm_tel ); ?>">
 						<?php esc_html_e( 'Telepon Kami', 'arena-wisata-theme' ); ?>
-						<span class="grid h-9 w-9 place-items-center rounded-full bg-white text-ink transition-colors group-hover:text-primary" aria-hidden="true"><?php echo awm_icon( 'arrow-right', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						<span class="grid h-9 w-9 place-items-center rounded-full bg-white text-primary transition-colors group-hover:text-primary" aria-hidden="true"><?php echo awm_icon( 'arrow-right', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					</a>
 				</p>
 			</div>
@@ -131,9 +131,9 @@ $awm_maps    = 'https://www.google.com/maps/search/?api=1&query=' . urlencode( $
 				</div>
 
 				<div class="mt-6 flex justify-end">
-					<button type="submit" data-awm-submit class="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-[15px] font-bold text-white transition-colors hover:bg-primary">
+					<button type="submit" data-awm-submit class="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-primary py-2 pl-6 pr-2 text-[15px] font-bold text-white transition-colors hover:bg-primary-dark">
 						<?php esc_html_e( 'Kirim Pesan', 'arena-wisata-theme' ); ?>
-						<span class="grid h-9 w-9 place-items-center rounded-full bg-white text-ink transition-colors group-hover:text-primary" aria-hidden="true"><?php echo awm_icon( 'arrow-right', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						<span class="grid h-9 w-9 place-items-center rounded-full bg-white text-primary transition-colors group-hover:text-primary" aria-hidden="true"><?php echo awm_icon( 'arrow-right', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					</button>
 				</div>
 
