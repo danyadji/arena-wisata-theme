@@ -16,21 +16,21 @@ $awm_maps    = 'https://www.google.com/maps/search/?api=1&query=' . urlencode( $
 <div class="bg-surface">
 	<div class="awm-container grid gap-12 py-14 lg:grid-cols-2 lg:gap-16 lg:py-24">
 		<div>
-			<h1 class="text-[44px] font-bold leading-[1.05] text-ink lg:text-[56px]"><?php esc_html_e( 'Hubungi', 'arena-wisata-theme' ); ?><br><?php esc_html_e( 'kami', 'arena-wisata-theme' ); ?></h1>
-			<p class="mt-6 max-w-[560px] text-base leading-relaxed text-body"><?php esc_html_e( 'Kami siap membantu Anda. Jika Anda memiliki pertanyaan tentang layanan kami, membutuhkan bantuan, atau ingin memberikan masukan, tim kami siap membantu Anda.', 'arena-wisata-theme' ); ?></p>
+			<h1 class="awm-h1"><?php esc_html_e( 'Hubungi', 'arena-wisata-theme' ); ?><br><?php esc_html_e( 'kami', 'arena-wisata-theme' ); ?></h1>
+			<p class="awm-lead mt-6 max-w-[560px]"><?php esc_html_e( 'Kami siap membantu Anda. Jika Anda memiliki pertanyaan tentang layanan kami, membutuhkan bantuan, atau ingin memberikan masukan, tim kami siap membantu Anda.', 'arena-wisata-theme' ); ?></p>
 
 			<div class="mt-10 flex flex-col gap-7">
 				<div>
 					<p class="text-sm text-muted"><?php esc_html_e( 'Email:', 'arena-wisata-theme' ); ?></p>
 					<p class="mt-1">
-						<a class="text-xl font-semibold text-ink underline-offset-4 hover:text-primary hover:underline [overflow-wrap:anywhere]" href="<?php echo esc_url( 'mailto:' . $awm_email ); ?>"><?php echo esc_html( $awm_email ); ?></a>
+						<a class="text-lg font-semibold text-ink underline-offset-4 hover:text-primary hover:underline [overflow-wrap:anywhere]" href="<?php echo esc_url( 'mailto:' . $awm_email ); ?>"><?php echo esc_html( $awm_email ); ?></a>
 					</p>
 				</div>
 
 				<div>
 					<p class="text-sm text-muted"><?php esc_html_e( 'Telepon:', 'arena-wisata-theme' ); ?></p>
 					<p class="mt-1">
-						<a class="text-xl font-semibold text-ink underline-offset-4 hover:text-primary hover:underline" href="<?php echo esc_url( $awm_tel ); ?>"><?php echo esc_html( $awm_telepon ); ?></a>
+						<a class="text-lg font-semibold text-ink underline-offset-4 hover:text-primary hover:underline" href="<?php echo esc_url( $awm_tel ); ?>"><?php echo esc_html( $awm_telepon ); ?></a>
 					</p>
 					<p class="mt-1 text-sm text-muted"><?php esc_html_e( 'Kami membalas pesan pada jam kerja.', 'arena-wisata-theme' ); ?></p>
 				</div>
@@ -44,7 +44,7 @@ $awm_maps    = 'https://www.google.com/maps/search/?api=1&query=' . urlencode( $
 				</div>
 
 				<p>
-					<a class="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-[15px] font-semibold text-white transition-colors hover:bg-primary" href="<?php echo esc_url( $awm_tel ); ?>">
+					<a class="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-[15px] font-bold text-white transition-colors hover:bg-primary" href="<?php echo esc_url( $awm_tel ); ?>">
 						<?php esc_html_e( 'Telepon Kami', 'arena-wisata-theme' ); ?>
 						<span class="grid h-9 w-9 place-items-center rounded-full bg-white text-ink transition-colors group-hover:text-primary" aria-hidden="true"><?php echo awm_icon( 'arrow-right', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					</a>
@@ -131,7 +131,7 @@ $awm_maps    = 'https://www.google.com/maps/search/?api=1&query=' . urlencode( $
 				</div>
 
 				<div class="mt-6 flex justify-end">
-					<button type="submit" data-awm-submit class="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-[15px] font-semibold text-white transition-colors hover:bg-primary">
+					<button type="submit" data-awm-submit class="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-[15px] font-bold text-white transition-colors hover:bg-primary">
 						<?php esc_html_e( 'Kirim Pesan', 'arena-wisata-theme' ); ?>
 						<span class="grid h-9 w-9 place-items-center rounded-full bg-white text-ink transition-colors group-hover:text-primary" aria-hidden="true"><?php echo awm_icon( 'arrow-right', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					</button>
