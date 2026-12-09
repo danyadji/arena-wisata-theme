@@ -55,7 +55,7 @@ Saya mengerjakan tema ini sebagai proyek pretest dan memakai AI sebagai asisten 
 | Dokumentasi | Draf README.md, AI-LOG.md, dan panduan instalasi termasuk cara menjalankan proyek dari nol di laptop lain |
 
 
-### 3. Yang saya kerjakan dan tentukan sendiri
+### 2. Yang saya kerjakan dan tentukan sendiri
 
 - Menyiapkan instalasi WordPress lokal di Laragon dan membuat repositori GitHub proyek.
 - Menyediakan dan menaruh aset asli: foto `hero1.jpg` dan `hero2.jpg`, logo Fresh Consultant, logo ALPK3 Indonesia, serta logo ISO 9001:2015 dan ISO 45001:2018.
