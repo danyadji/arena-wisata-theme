@@ -647,6 +647,11 @@
       linear-gradient(90deg, rgb(2 11 45 / 0.86) 0%, rgb(2 11 45 / 0.66) 52%, rgb(2 11 45 / 0.56) 100%);
   }
 
+  html:not(.js) [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .awm-panel-gradient {
     background-image: linear-gradient(160deg, #020b2d 0%, #123173 55%, #1e4da8 100%);
   }
