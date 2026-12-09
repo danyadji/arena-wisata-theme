@@ -25,9 +25,13 @@ Bila sebuah pelatihan punya Gambar Unggulan di dashboard, gambar itulah yang seb
 
 | File | Isi | Status |
 | --- | --- | --- |
-| `logo-fresh-putih.png` | Wordmark putih transparan, 708x360 | Dipakai di navbar transparan (beranda dan arsip) |
-| `logo-fresh-gelap.png` | Wordmark navy transparan, 708x360 | Dipakai di navbar berlatar putih, termasuk beranda dan arsip sesudah scroll |
-| `logo2.png` | Wordmark putih berlatar abu, 2960x1344, 3,8 MB | File sumber pembuatan dua versi transparan di atas |
+| `logo-fresh-putih.png` | Wordmark putih transparan, 708x360 | Dipakai di navbar transparan dan footer |
+| `logo-fresh-gelap.png` | Wordmark navy transparan, 708x360 | Dipakai di navbar berlatar putih |
+| `logo-alpk3.png` | ALPK3 Indonesia transparan, 800x187 | Dipakai di footer kelompok Terdaftar di |
+| `logo-iso9001.png` | ISO 9001:2015, 480x481 | Dipakai di footer kelompok Tersertifikasi |
+| `logo-iso45001.png` | ISO 45001:2018, 480x481 | Dipakai di footer kelompok Tersertifikasi |
+| `alpk3.png`, `iso1.png`, `iso2.png` | File sumber asli berukuran besar, 3 sampai 4 MB | Bahan pembuatan file olahan di atas |
+| `logo2.png` | Wordmark putih berlatar abu, 2960x1344, 3,8 MB | File sumber pembuatan dua versi transparan Fresh Consultant |
 | `logo1.png` | Biru polos `#1e4da8`, 302x156 | Hasil crop belum tepat, belum dipakai |
 
-Navbar memakai logo putih saat transparan di atas hero dan logo gelap saat navbar berubah putih setelah scroll. Footer masih memakai wordmark teks FC. File yang masih dibutuhkan: logo ALPK3 Indonesia dan dua logo ISO.
+Navbar memakai logo putih saat transparan di atas hero dan logo gelap saat navbar berubah putih setelah scroll. Footer memakai logo putih Fresh Consultant, ALPK3 di dalam kotak putih, dan kedua logo ISO. Semua teks placeholder logo sudah diganti gambar asli.

@@ -23,12 +23,17 @@ $awm_email   = awm_option( 'awm_email' );
 	<div class="awm-container">
 		<div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
 			<div class="lg:col-span-6">
-				<a class="flex items-center gap-3 text-white" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-					<span class="awm-wordmark__mark" aria-hidden="true">FC</span>
-					<span class="leading-tight">
-						<span class="block text-[15px] font-bold">Fresh Consultant</span>
-						<span class="block text-[11px] font-medium opacity-80">PT Fresh Galang Mandiri</span>
-					</span>
+				<?php $awm_logo_footer = awm_logo_url( 'putih' ); ?>
+				<a class="flex items-center gap-3 text-white" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php esc_attr_e( 'Fresh Consultant, beranda', 'arena-wisata-theme' ); ?>">
+					<?php if ( $awm_logo_footer ) : ?>
+						<img class="awm-footer-logo" src="<?php echo esc_url( $awm_logo_footer ); ?>" width="708" height="360" alt="" decoding="async">
+					<?php else : ?>
+						<span class="awm-wordmark__mark" aria-hidden="true">FC</span>
+						<span class="leading-tight">
+							<span class="block text-[15px] font-bold">Fresh Consultant</span>
+							<span class="block text-[11px] font-medium opacity-80">PT Fresh Galang Mandiri</span>
+						</span>
+					<?php endif; ?>
 				</a>
 
 				<p class="mt-6 text-base font-bold uppercase tracking-wide">PT FRESH GALANG MANDIRI</p>
@@ -44,13 +49,28 @@ $awm_email   = awm_option( 'awm_email' );
 				<div class="flex flex-wrap gap-8">
 					<div>
 						<p class="mb-3 text-sm font-medium text-white/70"><?php esc_html_e( 'Terdaftar di', 'arena-wisata-theme' ); ?></p>
-						<span class="awm-cert-logo" title="<?php esc_attr_e( 'Logo ALPK3 Indonesia belum tersedia, teks ini menjadi placeholder.', 'arena-wisata-theme' ); ?>">ALPK3 Indonesia</span>
+						<?php $awm_logo_alpk3 = awm_existing_image( 'assets/images/logo/logo-alpk3' ); ?>
+						<?php if ( $awm_logo_alpk3 ) : ?>
+							<span class="awm-cert-box"><img class="awm-cert-img" src="<?php echo esc_url( $awm_logo_alpk3 ); ?>" width="800" height="187" alt="<?php esc_attr_e( 'ALPK3 Indonesia', 'arena-wisata-theme' ); ?>" loading="lazy" decoding="async"></span>
+						<?php else : ?>
+							<span class="awm-cert-logo">ALPK3 Indonesia</span>
+						<?php endif; ?>
 					</div>
 					<div>
 						<p class="mb-3 text-sm font-medium text-white/70"><?php esc_html_e( 'Tersertifikasi', 'arena-wisata-theme' ); ?></p>
 						<div class="flex items-center gap-2">
-							<span class="grid h-12 w-12 place-items-center rounded-full border border-white/40 text-[11px] font-bold text-white" title="<?php esc_attr_e( 'Logo ISO belum tersedia, teks ini menjadi placeholder.', 'arena-wisata-theme' ); ?>">ISO</span>
-							<span class="grid h-12 w-12 place-items-center rounded-full border border-white/40 text-[11px] font-bold text-white" title="<?php esc_attr_e( 'Logo ISO belum tersedia, teks ini menjadi placeholder.', 'arena-wisata-theme' ); ?>">ISO</span>
+							<?php $awm_logo_iso9001 = awm_existing_image( 'assets/images/logo/logo-iso9001' ); ?>
+							<?php $awm_logo_iso45001 = awm_existing_image( 'assets/images/logo/logo-iso45001' ); ?>
+							<?php if ( $awm_logo_iso9001 ) : ?>
+								<img class="awm-cert-iso" src="<?php echo esc_url( $awm_logo_iso9001 ); ?>" width="480" height="481" alt="<?php esc_attr_e( 'ISO 9001:2015', 'arena-wisata-theme' ); ?>" loading="lazy" decoding="async">
+							<?php else : ?>
+								<span class="grid h-12 w-12 place-items-center rounded-full border border-white/40 text-[11px] font-bold text-white">ISO</span>
+							<?php endif; ?>
+							<?php if ( $awm_logo_iso45001 ) : ?>
+								<img class="awm-cert-iso" src="<?php echo esc_url( $awm_logo_iso45001 ); ?>" width="480" height="481" alt="<?php esc_attr_e( 'ISO 45001:2018', 'arena-wisata-theme' ); ?>" loading="lazy" decoding="async">
+							<?php else : ?>
+								<span class="grid h-12 w-12 place-items-center rounded-full border border-white/40 text-[11px] font-bold text-white">ISO</span>
+							<?php endif; ?>
 						</div>
 					</div>
 				</div>
