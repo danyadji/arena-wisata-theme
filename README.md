@@ -136,8 +136,6 @@ npm run dev     # watch saat pengembangan
 
 ## Penggunaan AI
 
-Catatan kerja harian disimpan di `AI-LOG.md`.
-
 | Bagian | Dibantu AI | Yang saya kerjakan atau perbaiki sendiri |
 | --- | --- | --- |
 | Setup tema, CPT, taksonomi, meta box, data contoh (Tahap 1) | Draf registrasi CPT `pelatihan` dan `pendaftaran`, taksonomi, definisi meta box, dan generator 22 data contoh | Menguji di dashboard Laragon. Memperbaiki term taksonomi yang kosong pada data impor CLI. Memastikan menu Pelatihan muncul dan meta tersimpan |
